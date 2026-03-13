@@ -1,0 +1,21 @@
+packages:
+  "framer-motion": "For page transitions, real-time animated data cards, and interactive visual elements"
+  "recharts": "For complex data visualization (climate impact, price negotiation trends)"
+  "qrcode.react": "For generating and displaying Digital Food Passports"
+  "date-fns": "For formatting harvest dates, expiry times, and countdowns"
+  "lucide-react": "For UI icons across the dashboard"
+  "clsx": "Utility for constructing className strings"
+  "tailwind-merge": "Utility for merging tailwind classes"
+
+images:
+  - path: "artifacts/foodgrid/public/images/hero-bg.png"
+    description: "Futuristic dark smart-city global network map with glowing cyan and neon green data lines, deep space navy background, glassmorphism aesthetic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/foodgrid/public/images/logo.png"
+    description: "Minimalist glowing neon green and cyan geometric abstract grid icon representing a global food network, dark background"
+    aspect_ratio: "1:1"
+
+notes:
+  - UI strictly uses dark mode with glassmorphism to match futuristic theme
+  - Recharts expects specific data shapes, mapped from API responses where possible
+  - Wouter used for client-side routing

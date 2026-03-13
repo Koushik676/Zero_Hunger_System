@@ -1,22 +1,46 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: FoodGrid AI – Global Circular Food Intelligence System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: dashboard
+    description: Global food dashboard
+  - name: satellite
+    description: Satellite crop monitoring
+  - name: hunger
+    description: AI hunger prediction
+  - name: passport
+    description: Digital food passport
+  - name: traffic
+    description: Food traffic control
+  - name: marketplace
+    description: Surplus food marketplace
+  - name: kiosks
+    description: Smart food kiosks
+  - name: twin
+    description: Digital twin simulation
+  - name: disaster
+    description: Disaster food response
+  - name: climate
+    description: Climate impact tracker
+  - name: hubs
+    description: Urban micro food hubs
+  - name: negotiation
+    description: AI price negotiation
+  - name: auth
+    description: Authentication and user management
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +48,459 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get global food dashboard statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/map-data:
+    get:
+      operationId: getMapData
+      tags: [dashboard]
+      summary: Get global food map data including surplus, shortage, and transport routes
+      responses:
+        "200":
+          description: Map data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MapData"
+
+  /dashboard/alerts:
+    get:
+      operationId: getDashboardAlerts
+      tags: [dashboard]
+      summary: Get active disaster and food alerts
+      responses:
+        "200":
+          description: Active alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FoodAlert"
+
+  /satellite/regions:
+    get:
+      operationId: getSatelliteRegions
+      tags: [satellite]
+      summary: Get satellite monitored crop regions
+      responses:
+        "200":
+          description: Satellite regions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SatelliteRegion"
+
+  /satellite/alerts:
+    get:
+      operationId: getSatelliteAlerts
+      tags: [satellite]
+      summary: Get predictive crop failure alerts from satellite data
+      responses:
+        "200":
+          description: Satellite alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SatelliteAlert"
+
+  /hunger/predictions:
+    get:
+      operationId: getHungerPredictions
+      tags: [hunger]
+      summary: Get AI hunger risk predictions by region
+      responses:
+        "200":
+          description: Hunger predictions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HungerPrediction"
+
+  /hunger/global-risk:
+    get:
+      operationId: getGlobalHungerRisk
+      tags: [hunger]
+      summary: Get global hunger risk summary
+      responses:
+        "200":
+          description: Global hunger risk
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GlobalHungerRisk"
+
+  /passport/items:
+    get:
+      operationId: getFoodPassports
+      tags: [passport]
+      summary: Get all food items with digital passports
+      responses:
+        "200":
+          description: Food passports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FoodPassport"
+    post:
+      operationId: createFoodPassport
+      tags: [passport]
+      summary: Create a new food passport
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFoodPassport"
+      responses:
+        "201":
+          description: Created food passport
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FoodPassport"
+
+  /passport/items/{id}:
+    get:
+      operationId: getFoodPassportById
+      tags: [passport]
+      summary: Get a food passport by ID (for QR scan)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Food passport
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FoodPassport"
+        "404":
+          description: Not found
+
+  /traffic/routes:
+    get:
+      operationId: getTrafficRoutes
+      tags: [traffic]
+      summary: Get AI-recommended food redistribution routes
+      responses:
+        "200":
+          description: Traffic routes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FoodRoute"
+
+  /traffic/cities:
+    get:
+      operationId: getCitiesFoodStatus
+      tags: [traffic]
+      summary: Get food supply status for all monitored cities
+      responses:
+        "200":
+          description: Cities food status
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CityFoodStatus"
+
+  /marketplace/listings:
+    get:
+      operationId: getMarketplaceListings
+      tags: [marketplace]
+      summary: Get all surplus food marketplace listings
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: vendor_type
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Marketplace listings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MarketplaceListing"
+    post:
+      operationId: createMarketplaceListing
+      tags: [marketplace]
+      summary: Create a new surplus food listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMarketplaceListing"
+      responses:
+        "201":
+          description: Created listing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketplaceListing"
+
+  /marketplace/listings/{id}/purchase:
+    post:
+      operationId: purchaseMarketplaceListing
+      tags: [marketplace]
+      summary: Purchase a surplus food item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PurchaseRequest"
+      responses:
+        "200":
+          description: Purchase confirmed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PurchaseConfirmation"
+
+  /kiosks:
+    get:
+      operationId: getKiosks
+      tags: [kiosks]
+      summary: Get all smart food kiosk locations
+      parameters:
+        - name: city
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Kiosks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FoodKiosk"
+
+  /kiosks/{id}/inventory:
+    get:
+      operationId: getKioskInventory
+      tags: [kiosks]
+      summary: Get available meals at a specific kiosk
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Kiosk inventory
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/KioskItem"
+
+  /twin/scenarios:
+    get:
+      operationId: getTwinScenarios
+      tags: [twin]
+      summary: Get available digital twin simulation scenarios
+      responses:
+        "200":
+          description: Simulation scenarios
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SimulationScenario"
+
+  /twin/simulate:
+    post:
+      operationId: runSimulation
+      tags: [twin]
+      summary: Run a digital twin food network simulation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulationRequest"
+      responses:
+        "200":
+          description: Simulation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulationResult"
+
+  /disaster/events:
+    get:
+      operationId: getDisasterEvents
+      tags: [disaster]
+      summary: Get active disaster events
+      responses:
+        "200":
+          description: Disaster events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DisasterEvent"
+
+  /disaster/response-routes:
+    get:
+      operationId: getEmergencyRoutes
+      tags: [disaster]
+      summary: Get emergency food redistribution routes for disaster zones
+      responses:
+        "200":
+          description: Emergency routes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EmergencyRoute"
+
+  /climate/impact:
+    get:
+      operationId: getClimateImpact
+      tags: [climate]
+      summary: Get aggregated climate impact data
+      responses:
+        "200":
+          description: Climate impact
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClimateImpact"
+
+  /climate/food-items/{id}/score:
+    get:
+      operationId: getFoodItemClimateScore
+      tags: [climate]
+      summary: Get sustainability score for a food item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Climate score
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClimateScore"
+
+  /hubs:
+    get:
+      operationId: getFoodHubs
+      tags: [hubs]
+      summary: Get all urban micro food hubs
+      parameters:
+        - name: city
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Food hubs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FoodHub"
+
+  /negotiation/sessions:
+    get:
+      operationId: getNegotiationSessions
+      tags: [negotiation]
+      summary: Get AI price negotiation sessions
+      responses:
+        "200":
+          description: Negotiation sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NegotiationSession"
+    post:
+      operationId: startNegotiationSession
+      tags: [negotiation]
+      summary: Start a new AI price negotiation session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StartNegotiationRequest"
+      responses:
+        "201":
+          description: Negotiation session started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NegotiationSession"
+
+  /farms:
+    get:
+      operationId: getFarms
+      tags: [satellite]
+      summary: Get all registered farms
+      responses:
+        "200":
+          description: Farms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Farm"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +508,861 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    DashboardStats:
+      type: object
+      properties:
+        totalFoodSurplus:
+          type: number
+          description: Total food surplus in metric tons globally
+        totalFoodShortage:
+          type: number
+          description: Total food shortage in metric tons globally
+        activeRoutes:
+          type: number
+          description: Number of active transport routes
+        disasterAlerts:
+          type: number
+          description: Number of active disaster alerts
+        carbonEmissions:
+          type: number
+          description: Total carbon emissions in CO2 equivalent tons
+        wasteReduction:
+          type: number
+          description: Waste reduction percentage achieved
+        regionsMonitored:
+          type: number
+          description: Number of regions being monitored
+        foodSavedToday:
+          type: number
+          description: Tons of food saved from waste today
+      required: [totalFoodSurplus, totalFoodShortage, activeRoutes, disasterAlerts, carbonEmissions, wasteReduction, regionsMonitored, foodSavedToday]
+
+    MapData:
+      type: object
+      properties:
+        surplusZones:
+          type: array
+          items:
+            $ref: "#/components/schemas/MapZone"
+        shortageZones:
+          type: array
+          items:
+            $ref: "#/components/schemas/MapZone"
+        transportRoutes:
+          type: array
+          items:
+            $ref: "#/components/schemas/TransportRoute"
+        disasters:
+          type: array
+          items:
+            $ref: "#/components/schemas/MapDisaster"
+      required: [surplusZones, shortageZones, transportRoutes, disasters]
+
+    MapZone:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        intensity:
+          type: number
+          description: 0-100 intensity level
+        quantity:
+          type: number
+          description: Amount in metric tons
+        type:
+          type: string
+          enum: [surplus, shortage]
+      required: [id, name, lat, lng, intensity, quantity, type]
+
+    TransportRoute:
+      type: object
+      properties:
+        id:
+          type: string
+        fromCity:
+          type: string
+        toCity:
+          type: string
+        fromLat:
+          type: number
+        fromLng:
+          type: number
+        toLat:
+          type: number
+        toLng:
+          type: number
+        quantity:
+          type: number
+        status:
+          type: string
+          enum: [active, pending, completed]
+        carbonEmissions:
+          type: number
+      required: [id, fromCity, toCity, fromLat, fromLng, toLat, toLng, quantity, status, carbonEmissions]
+
+    MapDisaster:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [flood, drought, earthquake, conflict, other]
+        lat:
+          type: number
+        lng:
+          type: number
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        affectedPopulation:
+          type: number
+      required: [id, name, type, lat, lng, severity, affectedPopulation]
+
+    FoodAlert:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        message:
+          type: string
+        severity:
+          type: string
+          enum: [info, warning, critical]
+        region:
+          type: string
+        timestamp:
+          type: string
+        type:
+          type: string
+          enum: [crop_failure, shortage, disaster, surplus, route_update]
+      required: [id, title, message, severity, region, timestamp, type]
+
+    SatelliteRegion:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        country:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        cropHealth:
+          type: number
+          description: 0-100 score
+        droughtRisk:
+          type: number
+          description: 0-100 score
+        floodRisk:
+          type: number
+          description: 0-100 score
+        estimatedProduction:
+          type: number
+          description: Metric tons
+        cropType:
+          type: string
+        lastUpdated:
+          type: string
+        status:
+          type: string
+          enum: [healthy, at_risk, critical]
+      required: [id, name, country, lat, lng, cropHealth, droughtRisk, floodRisk, estimatedProduction, cropType, lastUpdated, status]
+
+    SatelliteAlert:
+      type: object
+      properties:
+        id:
+          type: string
+        regionId:
+          type: string
+        regionName:
+          type: string
+        alertType:
+          type: string
+          enum: [crop_failure, drought, flood, pest, frost]
+        prediction:
+          type: string
+          description: Human-readable prediction text
+        probability:
+          type: number
+          description: 0-100 probability
+        timeframeWeeks:
+          type: number
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        timestamp:
+          type: string
+      required: [id, regionId, regionName, alertType, prediction, probability, timeframeWeeks, severity, timestamp]
+
+    HungerPrediction:
+      type: object
+      properties:
+        id:
+          type: string
+        region:
+          type: string
+        country:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        riskScore:
+          type: number
+          description: 0-100
+        affectedPopulation:
+          type: number
+        cropProductionIndex:
+          type: number
+        foodSupplyLevel:
+          type: number
+          description: Days of food supply remaining
+        disasterImpact:
+          type: boolean
+        prediction:
+          type: string
+      required: [id, region, country, lat, lng, riskLevel, riskScore, affectedPopulation, cropProductionIndex, foodSupplyLevel, disasterImpact, prediction]
+
+    GlobalHungerRisk:
+      type: object
+      properties:
+        lowRiskRegions:
+          type: number
+        mediumRiskRegions:
+          type: number
+        highRiskRegions:
+          type: number
+        totalAtRisk:
+          type: number
+          description: People at risk of hunger (millions)
+        trendDirection:
+          type: string
+          enum: [improving, stable, worsening]
+        lastUpdated:
+          type: string
+      required: [lowRiskRegions, mediumRiskRegions, highRiskRegions, totalAtRisk, trendDirection, lastUpdated]
+
+    FoodPassport:
+      type: object
+      properties:
+        id:
+          type: string
+        foodName:
+          type: string
+        originFarm:
+          type: string
+        farmCountry:
+          type: string
+        harvestDate:
+          type: string
+        transportRoute:
+          type: string
+        freshnessScore:
+          type: number
+          description: 0-100
+        carbonFootprint:
+          type: number
+          description: kg CO2 equivalent
+        category:
+          type: string
+        weight:
+          type: number
+          description: kg
+        certifications:
+          type: array
+          items:
+            type: string
+        qrCode:
+          type: string
+          description: QR code data URL
+        createdAt:
+          type: string
+        expiryDate:
+          type: string
+        sustainabilityScore:
+          type: number
+          description: 0-100
+      required: [id, foodName, originFarm, farmCountry, harvestDate, transportRoute, freshnessScore, carbonFootprint, category, weight, certifications, qrCode, createdAt, expiryDate, sustainabilityScore]
+
+    CreateFoodPassport:
+      type: object
+      properties:
+        foodName:
+          type: string
+        originFarm:
+          type: string
+        farmCountry:
+          type: string
+        harvestDate:
+          type: string
+        transportRoute:
+          type: string
+        category:
+          type: string
+        weight:
+          type: number
+        certifications:
+          type: array
+          items:
+            type: string
+        expiryDate:
+          type: string
+      required: [foodName, originFarm, farmCountry, harvestDate, transportRoute, category, weight, expiryDate]
+
+    FoodRoute:
+      type: object
+      properties:
+        id:
+          type: string
+        fromCity:
+          type: string
+        toCity:
+          type: string
+        fromLat:
+          type: number
+        fromLng:
+          type: number
+        toLat:
+          type: number
+        toLng:
+          type: number
+        surplusAmount:
+          type: number
+        shortageAmount:
+          type: number
+        recommendedQuantity:
+          type: number
+        transportMode:
+          type: string
+          enum: [truck, train, ship, air]
+        estimatedTime:
+          type: number
+          description: Hours
+        carbonCost:
+          type: number
+        priority:
+          type: string
+          enum: [low, medium, high, emergency]
+        status:
+          type: string
+          enum: [recommended, active, completed]
+      required: [id, fromCity, toCity, fromLat, fromLng, toLat, toLng, surplusAmount, shortageAmount, recommendedQuantity, transportMode, estimatedTime, carbonCost, priority, status]
+
+    CityFoodStatus:
+      type: object
+      properties:
+        id:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        supplyLevel:
+          type: number
+          description: 0-100
+        demandLevel:
+          type: number
+          description: 0-100
+        status:
+          type: string
+          enum: [surplus, balanced, shortage, critical]
+        surplusTons:
+          type: number
+        shortageTons:
+          type: number
+        population:
+          type: number
+      required: [id, city, country, lat, lng, supplyLevel, demandLevel, status, surplusTons, shortageTons, population]
+
+    MarketplaceListing:
+      type: object
+      properties:
+        id:
+          type: string
+        foodItem:
+          type: string
+        vendorName:
+          type: string
+        vendorType:
+          type: string
+          enum: [restaurant, supermarket, farm, ngo]
+        quantity:
+          type: number
+        unit:
+          type: string
+        originalPrice:
+          type: number
+        discountedPrice:
+          type: number
+        discountPercent:
+          type: number
+        expiryTime:
+          type: string
+        pickupLocation:
+          type: string
+        city:
+          type: string
+        category:
+          type: string
+        status:
+          type: string
+          enum: [available, reserved, sold]
+        createdAt:
+          type: string
+        imageUrl:
+          type: string
+      required: [id, foodItem, vendorName, vendorType, quantity, unit, originalPrice, discountedPrice, discountPercent, expiryTime, pickupLocation, city, category, status, createdAt]
+
+    CreateMarketplaceListing:
+      type: object
+      properties:
+        foodItem:
+          type: string
+        vendorName:
+          type: string
+        vendorType:
+          type: string
+          enum: [restaurant, supermarket, farm, ngo]
+        quantity:
+          type: number
+        unit:
+          type: string
+        originalPrice:
+          type: number
+        expiryTime:
+          type: string
+        pickupLocation:
+          type: string
+        city:
+          type: string
+        category:
+          type: string
+      required: [foodItem, vendorName, vendorType, quantity, unit, originalPrice, expiryTime, pickupLocation, city, category]
+
+    PurchaseRequest:
+      type: object
+      properties:
+        quantity:
+          type: number
+        buyerName:
+          type: string
+        contactInfo:
+          type: string
+      required: [quantity, buyerName, contactInfo]
+
+    PurchaseConfirmation:
+      type: object
+      properties:
+        orderId:
+          type: string
+        listingId:
+          type: string
+        quantity:
+          type: number
+        totalPrice:
+          type: number
+        pickupCode:
+          type: string
+        confirmedAt:
+          type: string
+      required: [orderId, listingId, quantity, totalPrice, pickupCode, confirmedAt]
+
+    FoodKiosk:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        city:
+          type: string
+        address:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        status:
+          type: string
+          enum: [active, low_stock, offline]
+        availableMeals:
+          type: number
+        operatingHours:
+          type: string
+        lastRestocked:
+          type: string
+      required: [id, name, city, address, lat, lng, status, availableMeals, operatingHours, lastRestocked]
+
+    KioskItem:
+      type: object
+      properties:
+        id:
+          type: string
+        kioskId:
+          type: string
+        mealName:
+          type: string
+        description:
+          type: string
+        quantity:
+          type: number
+        price:
+          type: number
+        category:
+          type: string
+        expiryTime:
+          type: string
+        calories:
+          type: number
+      required: [id, kioskId, mealName, description, quantity, price, category, expiryTime, calories]
+
+    SimulationScenario:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+          enum: [redistribution, disaster, demand_spike, supply_chain]
+        parameters:
+          type: object
+          additionalProperties: true
+      required: [id, name, description, type, parameters]
+
+    SimulationRequest:
+      type: object
+      properties:
+        scenarioId:
+          type: string
+        parameters:
+          type: object
+          additionalProperties: true
+      required: [scenarioId, parameters]
+
+    SimulationResult:
+      type: object
+      properties:
+        scenarioId:
+          type: string
+        wasteReductionPercent:
+          type: number
+        co2Saved:
+          type: number
+        mealsProvided:
+          type: number
+        citiesAffected:
+          type: number
+        routesOptimized:
+          type: number
+        outcome:
+          type: string
+        projectedImpact:
+          type: array
+          items:
+            $ref: "#/components/schemas/SimulationImpactPoint"
+      required: [scenarioId, wasteReductionPercent, co2Saved, mealsProvided, citiesAffected, routesOptimized, outcome, projectedImpact]
+
+    SimulationImpactPoint:
+      type: object
+      properties:
+        day:
+          type: number
+        wasteReduction:
+          type: number
+        co2Saved:
+          type: number
+        mealsProvided:
+          type: number
+      required: [day, wasteReduction, co2Saved, mealsProvided]
+
+    DisasterEvent:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [flood, drought, earthquake, conflict, other]
+        region:
+          type: string
+        country:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        affectedPopulation:
+          type: number
+        startDate:
+          type: string
+        status:
+          type: string
+          enum: [active, monitoring, resolved]
+        emergencyModeActive:
+          type: boolean
+        foodRequiredTons:
+          type: number
+      required: [id, name, type, region, country, lat, lng, severity, affectedPopulation, startDate, status, emergencyModeActive, foodRequiredTons]
+
+    EmergencyRoute:
+      type: object
+      properties:
+        id:
+          type: string
+        disasterId:
+          type: string
+        fromLocation:
+          type: string
+        toDisasterZone:
+          type: string
+        fromLat:
+          type: number
+        fromLng:
+          type: number
+        toLat:
+          type: number
+        toLng:
+          type: number
+        quantity:
+          type: number
+        transportMode:
+          type: string
+          enum: [truck, air, ship, helicopter]
+        eta:
+          type: string
+        status:
+          type: string
+          enum: [dispatched, in_transit, delivered]
+      required: [id, disasterId, fromLocation, toDisasterZone, fromLat, fromLng, toLat, toLng, quantity, transportMode, eta, status]
+
+    ClimateImpact:
+      type: object
+      properties:
+        transportEmissions:
+          type: number
+          description: Metric tons CO2
+        productionEmissions:
+          type: number
+          description: Metric tons CO2
+        wasteEmissions:
+          type: number
+          description: Metric tons CO2
+        totalEmissions:
+          type: number
+          description: Metric tons CO2
+        emissionsAvoided:
+          type: number
+          description: Metric tons CO2 avoided through optimization
+        sustainabilityScore:
+          type: number
+          description: 0-100 overall sustainability score
+        monthlyTrend:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClimateMonthlyData"
+        categoricalBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClimateCategory"
+      required: [transportEmissions, productionEmissions, wasteEmissions, totalEmissions, emissionsAvoided, sustainabilityScore, monthlyTrend, categoricalBreakdown]
+
+    ClimateMonthlyData:
+      type: object
+      properties:
+        month:
+          type: string
+        transport:
+          type: number
+        production:
+          type: number
+        waste:
+          type: number
+        total:
+          type: number
+      required: [month, transport, production, waste, total]
+
+    ClimateCategory:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: number
+        percentage:
+          type: number
+      required: [name, value, percentage]
+
+    ClimateScore:
+      type: object
+      properties:
+        foodItemId:
+          type: string
+        sustainabilityScore:
+          type: number
+        transportEmissions:
+          type: number
+        productionEmissions:
+          type: number
+        wasteRisk:
+          type: number
+        certification:
+          type: string
+      required: [foodItemId, sustainabilityScore, transportEmissions, productionEmissions, wasteRisk, certification]
+
+    FoodHub:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        storageCapacity:
+          type: number
+          description: Metric tons
+        currentStock:
+          type: number
+          description: Metric tons
+        status:
+          type: string
+          enum: [operational, at_capacity, emergency_mode, maintenance]
+        managedBy:
+          type: string
+        redistributionRoutes:
+          type: number
+        emergencySupplyDays:
+          type: number
+      required: [id, name, city, country, lat, lng, storageCapacity, currentStock, status, managedBy, redistributionRoutes, emergencySupplyDays]
+
+    NegotiationSession:
+      type: object
+      properties:
+        id:
+          type: string
+        foodItem:
+          type: string
+        farmerAI:
+          type: string
+        buyerAI:
+          type: string
+        initialFarmerPrice:
+          type: number
+        initialBuyerPrice:
+          type: number
+        agreedPrice:
+          type: number
+        rounds:
+          type: number
+        outcome:
+          type: string
+          enum: [pending, agreed, failed, in_progress]
+        negotiationHistory:
+          type: array
+          items:
+            $ref: "#/components/schemas/NegotiationRound"
+        createdAt:
+          type: string
+        completedAt:
+          type: string
+      required: [id, foodItem, farmerAI, buyerAI, initialFarmerPrice, initialBuyerPrice, agreedPrice, rounds, outcome, negotiationHistory, createdAt]
+
+    NegotiationRound:
+      type: object
+      properties:
+        round:
+          type: number
+        farmerOffer:
+          type: number
+        buyerOffer:
+          type: number
+        gap:
+          type: number
+        timestamp:
+          type: string
+      required: [round, farmerOffer, buyerOffer, gap, timestamp]
+
+    StartNegotiationRequest:
+      type: object
+      properties:
+        foodItem:
+          type: string
+        farmerAI:
+          type: string
+        buyerAI:
+          type: string
+        quantity:
+          type: number
+        farmerMinPrice:
+          type: number
+        buyerMaxPrice:
+          type: number
+      required: [foodItem, farmerAI, buyerAI, quantity, farmerMinPrice, buyerMaxPrice]
+
+    Farm:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        country:
+          type: string
+        region:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
+        cropTypes:
+          type: array
+          items:
+            type: string
+        areHectares:
+          type: number
+        certifications:
+          type: array
+          items:
+            type: string
+        sustainabilityRating:
+          type: number
+      required: [id, name, country, region, lat, lng, cropTypes, areHectares, certifications, sustainabilityRating]
