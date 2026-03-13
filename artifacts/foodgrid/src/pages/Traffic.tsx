@@ -4,6 +4,7 @@ import { GlassCard } from '@/components/ui/glass-card';
 import { useGetTrafficRoutes, useGetCitiesFoodStatus } from '@workspace/api-client-react';
 import { Map, ArrowRightLeft, TrendingUp, TrendingDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { motion } from 'framer-motion';
 
 export default function Traffic() {
   const { data: routes } = useGetTrafficRoutes();
