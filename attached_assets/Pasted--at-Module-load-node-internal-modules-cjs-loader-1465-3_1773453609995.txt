@@ -1,0 +1,275 @@
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)      
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)     
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)       
+    at cjsLoader (node:internal/modules/esm/translators:266:5)        
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {
+  [cause]: Error: Cannot find module '@rollup/rollup-win32-x64-msvc'  
+  Require stack:
+  - C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js
+      at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+      at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+      at Function._load (node:internal/modules/cjs/loader:1211:37)    
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)   
+      at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)     
+      at Module.require (node:internal/modules/cjs/loader:1487:12)    
+      at require (node:internal/modules/helpers:135:16)
+      at requireWithFriendlyError (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:97:10)
+      at Object.<anonymous> (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:124:76) {
+    code: 'MODULE_NOT_FOUND',      
+    requireStack: [
+      'C:\\Users\\kotha koushik\\Downloads\\Food-Intelligence-Hub (2)\\Food-Intelligence-Hub\\node_modules\\.pnpm\\rollup@4.59.0\\node_modules\\rollup\\dist\\native.js'       
+    ]
+  }
+}
+
+Node.js v22.17.0
+ ELIFECYCLE  Command failed with exit code 1.
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>cd ..\..
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>rmdir /s /q node_modules
+
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>pnpm install --ignore-scripts
+Scope: all 9 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, dowPackages: +455
++++++++++++++++++++++++++++++++++
+Progress: resolved 1, reused 0, dowProgress: resolved 455, reused 6, dProgress: resolved 455, reused 299,Progress: resolved 455, reused 331,Progress: resolved 455, reused 454,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455,Progress: resolved 455, reused 455, downloaded 0, added 455, done
+
+devDependencies:
++ prettier 3.8.1
++ typescript 5.9.3
+
+Done in 15.6s using pnpm v10.32.1  
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>cd artifacts\foodgrid
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>pnpm dev
+
+> @workspace/foodgrid@0.0.0 dev C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid
+> vite --config vite.config.ts --host 0.0.0.0
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:115
+                throw new Error(   
+                      ^
+
+Error: Cannot find module @rollup/rollup-win32-x64-msvc. npm has a bug related to optional dependencies (https://github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.
+    at requireWithFriendlyError (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:115:9)
+    at Object.<anonymous> (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:124:76)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)     
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)      
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)     
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)       
+    at cjsLoader (node:internal/modules/esm/translators:266:5)        
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {
+  [cause]: Error: Cannot find module '@rollup/rollup-win32-x64-msvc'  
+  Require stack:
+  - C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js
+      at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+      at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+      at Function._load (node:internal/modules/cjs/loader:1211:37)    
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)   
+      at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)     
+      at Module.require (node:internal/modules/cjs/loader:1487:12)    
+      at require (node:internal/modules/helpers:135:16)
+      at requireWithFriendlyError (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:97:10)
+      at Object.<anonymous> (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:124:76) {
+    code: 'MODULE_NOT_FOUND',      
+    requireStack: [
+      'C:\\Users\\kotha koushik\\Downloads\\Food-Intelligence-Hub (2)\\Food-Intelligence-Hub\\node_modules\\.pnpm\\rollup@4.59.0\\node_modules\\rollup\\dist\\native.js'       
+    ]
+  }
+}
+
+Node.js v22.17.0
+ ELIFECYCLE  Command failed with exit code 1.
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>pnpm dev
+
+> @workspace/foodgrid@0.0.0 dev C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid
+> vite --config vite.config.ts --host 0.0.0.0
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:115
+                throw new Error(   
+                      ^
+
+Error: Cannot find module @rollup/rollup-win32-x64-msvc. npm has a bug related to optional dependencies (https://github.com/npm/cli/issues/4828). Please try `npm i` again after removing both package-lock.json and node_modules directory.
+    at requireWithFriendlyError (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:115:9)
+    at Object.<anonymous> (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:124:76)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)     
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)      
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)     
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)       
+    at cjsLoader (node:internal/modules/esm/translators:266:5)        
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:200:7) {
+  [cause]: Error: Cannot find module '@rollup/rollup-win32-x64-msvc'  
+  Require stack:
+  - C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js
+      at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+      at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+      at Function._load (node:internal/modules/cjs/loader:1211:37)    
+      at TracingChannel.traceSync (node:diagnostics_channel:322:14)   
+      at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)     
+      at Module.require (node:internal/modules/cjs/loader:1487:12)    
+      at require (node:internal/modules/helpers:135:16)
+      at requireWithFriendlyError (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:97:10)
+      at Object.<anonymous> (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\rollup@4.59.0\node_modules\rollup\dist\native.js:124:76) {
+    code: 'MODULE_NOT_FOUND',      
+    requireStack: [
+      'C:\\Users\\kotha koushik\\Downloads\\Food-Intelligence-Hub (2)\\Food-Intelligence-Hub\\node_modules\\.pnpm\\rollup@4.59.0\\node_modules\\rollup\\dist\\native.js'       
+    ]
+  }
+}
+
+Node.js v22.17.0
+ ELIFECYCLE  Command failed with exit code 1.
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>cd ..\..
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>pnpm add @rollup/rollup-win32-x64-msvc -w --ignore-scripts 
+Progress: resolved 1, reused 0, dowProgress: resolved 55, reused 0, doProgress: resolved 125, reused 0, dProgress: resolved 274, reused 0, dProgress: resolved 462, reused 0, dProgress: resolved 462, reused 0, downloaded 0, added 0, done
+
+dependencies:
++ @rollup/rollup-win32-x64-msvc ^4.59.0
+
+Packages: +1
++
+Done in 1.5s using pnpm v10.32.1
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>cd artifacts\foodgrid   
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>pnpm dev
+
+> @workspace/foodgrid@0.0.0 dev C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid
+> vite --config vite.config.ts --host 0.0.0.0
+
+failed to load config from C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid\vite.config.ts
+error when starting dev server:
+Error: The package "@esbuild/win32-x64" could not be found, and is needed by esbuild.
+
+If you are installing esbuild with npm, make sure that you don't specify the
+"--no-optional" or "--omit=optional" flags. The "optionalDependencies" feature
+of "package.json" is used by esbuild to install the correct binary executable
+for your current platform.
+    at generateBinPath (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\esbuild@0.27.3\node_modules\esbuild\lib\main.js:1750:15)
+    at esbuildCommandAndArgs (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\esbuild@0.27.3\node_modules\esbuild\lib\main.js:1820:33)
+    at ensureServiceIsRunning (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\esbuild@0.27.3\node_modules\esbuild\lib\main.js:1977:25)
+    at build (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\esbuild@0.27.3\node_modules\esbuild\lib\main.js:1876:26)     
+    at bundleConfigFile (file:///C:/Users/kotha%20koushik/Downloads/Food-Intelligence-Hub%20(2)/Food-Intelligence-Hub/node_modules/.pnpm/vite@7.3.1_@types+node@25.3_847d3f1dfd8a5a4dca3b40dafc2c9d32/node_modules/vite/dist/node/chunks/config.js:35808:23)
+    at bundleAndLoadConfigFile (file:///C:/Users/kotha%20koushik/Downloads/Food-Intelligence-Hub%20(2)/Food-Intelligence-Hub/node_modules/.pnpm/vite@7.3.1_@types+node@25.3_847d3f1dfd8a5a4dca3b40dafc2c9d32/node_modules/vite/dist/node/chunks/config.js:35795:24)
+    at loadConfigFromFile (file:///C:/Users/kotha%20koushik/Downloads/Food-Intelligence-Hub%20(2)/Food-Intelligence-Hub/node_modules/.pnpm/vite@7.3.1_@types+node@25.3_847d3f1dfd8a5a4dca3b40dafc2c9d32/node_modules/vite/dist/node/chunks/config.js:35764:179)
+    at resolveConfig (file:///C:/Users/kotha%20koushik/Downloads/Food-Intelligence-Hub%20(2)/Food-Intelligence-Hub/node_modules/.pnpm/vite@7.3.1_@types+node@25.3_847d3f1dfd8a5a4dca3b40dafc2c9d32/node_modules/vite/dist/node/chunks/config.js:35413:28)
+    at _createServer (file:///C:/Users/kotha%20koushik/Downloads/Food-Intelligence-Hub%20(2)/Food-Intelligence-Hub/node_modules/.pnpm/vite@7.3.1_@types+node@25.3_847d3f1dfd8a5a4dca3b40dafc2c9d32/node_modules/vite/dist/node/chunks/config.js:25362:73)
+    at createServer$2 (file:///C:/Users/kotha%20koushik/Downloads/Food-Intelligence-Hub%20(2)/Food-Intelligence-Hub/node_modules/.pnpm/vite@7.3.1_@types+node@25.3_847d3f1dfd8a5a4dca3b40dafc2c9d32/node_modules/vite/dist/node/chunks/config.js:25359:9)
+ ELIFECYCLE  Command failed with exit code 1.
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>cd ..\..
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>pnpm add @esbuild/win32-x64 -w --ignore-scripts
+Progress: resolved 1, reused 0, dowProgress: resolved 83, reused 0, doProgress: resolved 84, reused 0, doProgress: resolved 246, reused 0, dProgress: resolved 463, reused 0, dProgress: resolved 463, reused 0, downloaded 0, added 0, done
+
+dependencies:
++ @esbuild/win32-x64 ^0.27.4       
+
+Packages: +1
++
+Done in 2.5s using pnpm v10.32.1
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>cd artifacts\foodgrid
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>pnpm dev
+
+> @workspace/foodgrid@0.0.0 dev C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid
+> vite --config vite.config.ts --host 0.0.0.0
+
+X [ERROR] Cannot start service: Host version "0.27.3" does not match binary version "0.27.4"
+
+1 error
+failed to load config from C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid\vite.config.ts
+error when starting dev server:    
+Error: The service was stopped     
+    at C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\esbuild@0.27.3\node_modules\esbuild\lib\main.js:949:34
+    at responseCallbacks.<computed> (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\esbuild@0.27.3\node_modules\esbuild\lib\main.js:603:9)
+    at Socket.afterClose (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\esbuild@0.27.3\node_modules\esbuild\lib\main.js:594:28)
+    at Socket.emit (node:events:530:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+ ELIFECYCLE  Command failed with exit code 1.
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>cd ..\..
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>rmdir /s /q node_modules
+
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>pnpm install --ignore-scripts
+Scope: all 9 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, dowPackages: +457
++++++++++++++++++++++++++++++++++
+Progress: resolved 1, reused 0, dowProgress: resolved 457, reused 17, Progress: resolved 457, reused 207,Progress: resolved 457, reused 247,Progress: resolved 457, reused 309,Progress: resolved 457, reused 376,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457,Progress: resolved 457, reused 457, downloaded 0, added 457, done
+
+dependencies:
++ @esbuild/win32-x64 0.27.4        
++ @rollup/rollup-win32-x64-msvc 4.59.0
+
+devDependencies:
++ prettier 3.8.1
++ typescript 5.9.3
+
+Done in 20.1s using pnpm v10.32.1  
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>pnpm rebuild
+. preinstall$ sh -c 'rm -f packa…
+│ 'sh' is not recognized as an i…
+│ operable program or batch file.
+└─ Failed in 44ms at C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub    
+ ELIFECYCLE  Command failed with exit code 1.
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>pnpm rebuild --ignore-scripts
+ ERROR  Unknown option: 'ignore-scripts'
+Did you mean 'ignore-workspace'? Use "--config.unknown=value" to force an unknown option.
+For help, run: pnpm help rebuild
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>pnpm add @esbuild/win32-x64@0.27.3 -w --ignore-scripts     
+Progress: resolved 1, reused 0, dowProgress: resolved 82, reused 0, doProgress: resolved 201, reused 0, dProgress: resolved 435, reused 0, dProgress: resolved 463, reused 0, dProgress: resolved 463, reused 0, downloaded 0, added 0, done
+Packages: +1 -1
++-
+Done in 2.4s using pnpm v10.32.1
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub>cd artifacts\foodgrid   
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>pnpm dev
+
+> @workspace/foodgrid@0.0.0 dev C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid
+> vite --config vite.config.ts --host 0.0.0.0
+
+failed to load config from C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid\vite.config.ts
+error when starting dev server:
+Error: Cannot find module '../lightningcss.win32-x64-msvc.node'       
+Require stack:
+- C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\lightningcss@1.31.1\node_modules\lightningcss\node\index.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)  
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)      
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)     
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)       
+    at Module.require (node:internal/modules/cjs/loader:1487:12)      
+    at require (node:internal/modules/helpers:135:16)
+    at Object.<anonymous> (C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\node_modules\.pnpm\lightningcss@1.31.1\node_modules\lightningcss\node\index.js:22:22)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)     
+ ELIFECYCLE  Command failed with exit code 1.
+
+C:\Users\kotha koushik\Downloads\Food-Intelligence-Hub (2)\Food-Intelligence-Hub\artifacts\foodgrid>  
