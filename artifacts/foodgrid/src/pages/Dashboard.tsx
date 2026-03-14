@@ -7,6 +7,14 @@ import { useGetDashboardStats, useGetMapData, useGetDashboardAlerts } from '@wor
 import { Activity, AlertOctagon, TrendingDown, TrendingUp, Truck, Leaf } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+function timeAgo(ts: string): string {
+  const diff = (Date.now() - new Date(ts).getTime()) / 1000;
+  if (diff < 60) return `${Math.floor(diff)}s ago`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+  return `${Math.floor(diff / 86400)}d ago`;
+}
+
 export default function Dashboard() {
   const { data: stats, isLoading: statsLoading } = useGetDashboardStats();
   const { data: mapData, isLoading: mapLoading } = useGetMapData();
@@ -114,7 +122,7 @@ export default function Dashboard() {
                 <div key={alert.id} className="p-3 rounded-lg bg-white/5 border border-white/5 hover:border-white/10 transition-colors">
                   <div className="flex justify-between items-start mb-1">
                     <span className="font-medium text-sm">{alert.title}</span>
-                    <span className="text-[10px] text-muted-foreground">{alert.timestamp}</span>
+                    <span className="text-[10px] text-muted-foreground">{typeof alert.timestamp === 'string' && alert.timestamp.includes('T') ? timeAgo(alert.timestamp) : alert.timestamp}</span>
                   </div>
                   <div className="text-xs text-muted-foreground">{alert.region}</div>
                 </div>
